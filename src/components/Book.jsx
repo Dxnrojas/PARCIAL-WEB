@@ -1,11 +1,11 @@
-const Book = ({ Book }) => {
+const Book = ({ book, handleAdd }) => {
 
  return (
     <>
-    <h1>{Book.docs.title}</h1>
-    <p>{Book.docs.author_key}</p>
-    <p>{Book.docs.first_publish_year}</p>
-    <button>Agregar a Lista</button>
+    <h1>{book.title}</h1>
+    <p>{book.author_key}</p>
+    <p>{book.first_publish_year}</p>
+    <button onclick= {handleAdd}>Agregar a Lista</button>
     </>
  )
 };

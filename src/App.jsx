@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Book from "./components/Book";
 import ListBook from "./components/ListBook";
 import "./App.css";
@@ -7,13 +7,21 @@ function App() {
   const [books, setBooks] = useState([]);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [add, addBook] = useState([]);
 
-  const handleSearch = () => {
-    fetch(`https://openlibrary.org/search.json?q=${search}&limit=10`)
+  const handleSearch = async () => {
+    await fetch(`https://openlibrary.org/search.json?q=${search}&limit=10`)
       .then((res) => res.json())
       .then((datos) => setBooks(datos.docs))
       .catch((error) => setError(error));
   };
+  console.log(books);
+
+  // const handleAdd = (book) => {
+  //   addBook((prev) => [...prev, book]);
+  //   addBook((prev) => prev.filter(b) => b.id !==  ) //Aqui tengo que hacer la funcion para agregar 
+
+  // };
 
   return (
     <>
@@ -24,7 +32,7 @@ function App() {
         onChange={(e) => setSearch(e.target.value)}
       />
       <button onClick={handleSearch}>Buscar</button>
-      <ListBook></ListBook>
+      <ListBook books={books}></ListBook>
     </>
   );
 }
