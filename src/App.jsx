@@ -17,11 +17,11 @@ function App() {
   };
   console.log(books);
 
-  // const handleAdd = (book) => {
-  //   addBook((prev) => [...prev, book]);
-  //   addBook((prev) => prev.filter(b) => b.id !==  ) //Aqui tengo que hacer la funcion para agregar 
+  const handleAdd = (book) => {
+    addBook((prev) => [...prev, book]);
+    // addBook((prev) => prev.filter(book) => book.id !== b.id ) //Aqui tengo que hacer la funcion para comparar el libronactual con el libro que esta alli, una vez se realice esa funcion se hacela copia ede ese array y se hace la lista de agr4egados 
 
-  // };
+  };
 
   return (
     <>
